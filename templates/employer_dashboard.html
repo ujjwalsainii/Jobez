@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Jobs</h2>
+<a class="btn btn-success mb-3" href="{{ url_for('create_job') }}">Post New Job</a>
+{% for job in jobs %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <h5>{{ job.title }}</h5>
+      <p class="text-muted">{{ job.location }} • Posted {{ job.posted_at.strftime('%Y-%m-%d') }}</p>
+      <a class="btn btn-outline-primary" href="{{ url_for('view_applicants', job_id=job.id) }}">View Applicants ({{ job.applications|length }})</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('job_detail', job_id=job.id) }}">Open Job</a>
+    </div>
+  </div>
+{% else %}
+  <p>No jobs posted yet.</p>
+{% endfor %}
+{% endblock %}

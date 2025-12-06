@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Applications</h2>
+{% for app in applications %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <h5 class="card-title">{{ app.job.title }}</h5>
+      <p class="text-muted">Applied {{ app.applied_at.strftime('%Y-%m-%d') }}</p>
+      <p>{{ app.cover_letter[:200] }}</p>
+      <a class="btn btn-sm btn-outline-primary" href="{{ url_for('uploaded_file', filename=app.resume_filename) }}">Your Resume</a>
+    </div>
+  </div>
+{% else %}
+  <p>You have not applied to any jobs yet.</p>
+{% endfor %}
+{% endblock %}

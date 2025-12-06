@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>{{ job.title }}</h3>
+    <p class="text-muted">{{ job.location }} • {{ job.job_type }} • Posted {{ job.posted_at.strftime('%Y-%m-%d') }}</p>
+    <p>{{ job.description }}</p>
+
+    {% if current_user.is_authenticated and current_user.role == 'candidate' %}
+      <hr>
+      <h5>Apply to this job</h5>
+      <form method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Resume (PDF)</label>
+          <input class="form-control" type="file" name="resume" accept=".pdf,.doc,.docx" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Cover Letter (optional)</label>
+          <textarea class="form-control" name="cover_letter" rows="4"></textarea>
+        </div>
+        <button class="btn btn-success">Apply</button>
+      </form>
+    {% elif not current_user.is_authenticated %}
+      <p><a href="{{ url_for('login') }}">Login</a> as a candidate to apply.</p>
+    {% endif %}
+
+    {% if show_applicants %}
+      <hr>
+      <h5>Applicants</h5>
+      {% for a in job.applications %}
+        <div class="border p-2 mb-2">
+          <strong>{{ a.candidate.name }}</strong> ({{ a.candidate.email }}) - Applied {{ a.applied_at.strftime('%Y-%m-%d %H:%M') }}
+          <p>{{ a.cover_letter }}</p>
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for('uploaded_file', filename=a.resume_filename) }}">Download Resume</a>
+        </div>
+      {% else %}
+        <p>No applicants yet.</p>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="col-md-4">
+    <div class="card p-3">
+      <p><strong>Employer:</strong> {{ job.employer.name }}</p>
+      <p><strong>Posted:</strong> {{ job.posted_at.strftime('%Y-%m-%d') }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
